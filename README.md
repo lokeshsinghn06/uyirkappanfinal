@@ -71,3 +71,28 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Iris ML flow
+
+This repository now includes a simple machine learning flow for the Iris dataset in `ml/iris_flow.py`.
+
+It trains a model pipeline, evaluates accuracy, saves the trained model to `ml/iris_classifier.joblib`, and supports sample predictions.
+
+To install dependencies and run the flow:
+
+```sh
+python -m pip install -r ml/requirements.txt
+python ml/iris_flow.py
+```
+
+To make a custom prediction, pass four feature values:
+
+```sh
+python ml/iris_flow.py --predict 5.1 3.5 1.4 0.2
+```
+
+To get JSON-formatted output:
+
+```sh
+python ml/iris_flow.py --output-json
+```
