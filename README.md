@@ -71,3 +71,12 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Pull request checks
+
+This repository includes a GitHub Actions workflow that validates pull request titles and descriptions. When a pull request is opened or updated, the workflow requires:
+
+- A non-empty title of at least 10 characters
+- A non-empty description of at least 20 characters
+
+Adjust the rules in `.github/workflows/pr-title-description-check.yml` as needed.

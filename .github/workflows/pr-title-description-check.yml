@@ -1,0 +1,32 @@
+name: PR title and description check
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  validate-pr:
+    name: Validate PR title and description
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Validate PR title and description
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr) throw new Error('No pull request found in the event payload.');
+
+            const title = (pr.title || '').trim();
+            const body = (pr.body || '').trim();
+
+            // Basic validation rules - adjust to taste
+            if (!title) throw new Error('Pull request title is required.');
+            if (title.length < 10) throw new Error(`Pull request title must be at least 10 characters (got ${title.length}).`);
+
+            if (!body) throw new Error('Pull request description is required. Please provide details about the changes.');
+            if (body.length < 20) throw new Error('Pull request description must be at least 20 characters.');
+
+            console.log('PR title and description validated successfully.');
